@@ -1,6 +1,7 @@
 package net.medina.chatbot.controllers;
 import net.medina.chatbot.agents.EbankAIAgent;
 import org.springframework.ai.chat.memory.ChatMemory;
+import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,7 +16,7 @@ public class EbankChatbotController {
     @GetMapping("/chat")
     public String chat(
             @RequestParam(name = "query", defaultValue = "Bonjour") String query) {
-        return ebankAIAgent.chat(query);
+        return ebankAIAgent.chat(new Prompt(query));
 
     }
 }
